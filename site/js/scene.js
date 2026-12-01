@@ -2,6 +2,10 @@
 // (frame export) and by the in-page scene preview. Pure string output from state; no timing logic here.
 import {Board, escapeText as E, netColor, cellColor} from './board.js';
 import {fmt, frac} from './domain.js';
+import {routerFrames, drawRouter, PSEUDO} from './router-walk.js';
+
+let ROUTER = null;
+const routerWalk = () => (ROUTER ??= routerFrames());
 
 const TXT = {
   zh: {
@@ -79,6 +83,16 @@ function metricRows(t, m, ref, refLabel) {
 }
 
 const PANELS = {
+  router(s, t) {
+    const W = routerWalk(), f = W.frames[s.panel.frame], lang = s.lang, d = f.draw;
+    const code = `<pre class="code">${PSEUDO[lang].map((l, i) => `<div class="${f.lines.includes(i) ? 'hl' : ''}"><i>${i + 1}</i>${E(l)}</div>`).join('')}</pre>`;
+    // rounds finished so far: a round frame shows its own overflow; a rip-up frame shows the rounds before it
+    const done = d.round === undefined ? (f.id === 'compare' ? W.overflows.length : 0) : d.cands ? d.round : d.round + 1;
+    const last = s.panel.frame === W.frames.length - 1;
+    const kv = [[lang === 'zh' ? 'HPWL 之和' : 'HPWL sum', `${W.hpwlTiles}`, true], [lang === 'zh' ? '溢出' : 'overflow', W.overflows.slice(0, done).join(' → '), done > 0],
+      [lang === 'zh' ? '布线总长' : 'routed wire', `${W.wl}`, last]];
+    return `${code}<div class="kv">${kv.map(([k, v, on]) => `<span class="${on ? 'on' : 'off'}">${E(k)} ${on ? num(v) : '·'}</span>`).join('')}</div>`;
+  },
   walk: (s, t) => `<p class="walk-step num">${E(WALK[s.lang].step(Number(s.panel.step.slice(1)), 9))}</p>`,
   title(s, t) {
     const n = s.panel.shown === undefined ? Infinity : s.panel.shown;
@@ -164,6 +178,8 @@ export function Scene(state, script, {lang = 'zh', captions = true} = {}) {
   let boards;
   if (state.panel.kind === 'walk') {
     boards = walkStage(state, lang);
+  } else if (state.panel.kind === 'router') {
+    boards = `<div class="boards one">${drawRouter(routerWalk().frames[state.panel.frame], {width: 840, height: 640, lang})}</div>`;
   } else if (state.boards) {
     const names = state.panel.kind === 'modelA' ? [t.compare.A + ' · H', t.compare.A + ' · V'] : [t.compare.spread, t.compare.cluster];
     boards = `<div class="boards two">${state.boards.map((b, i) => `<figure><figcaption>${E(names[i])}</figcaption>${Board(b, {width: 560, height: 470, id: `film-board-${i}`, lang, compact: true})}</figure>`).join('')}</div>`;

@@ -211,6 +211,8 @@ const CUES = {
   },
   // Lab walkthrough: recorded screenshots of the real page (scripts/record-walk.mjs), a cursor that travels between
   // the recorded pointer positions, and a click ring. Still a pure function of t and the recorded data.
+  // 算法 film: one frame of the router walkthrough (site/js/router-walk.js) per cue; no RUDY board.
+  router_walk(FX, c) { return {board: null, panel: {kind: 'router', frame: c.cue.frame}}; },
   walk(FX, c) {
     const shots = c.walk?.shots?.[c.cue.id] ?? [];
     const u = clamp((c.T - c.seg.start) / Math.max(0.001, c.seg.sceneEnd - c.seg.start));

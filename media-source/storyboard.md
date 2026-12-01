@@ -1,8 +1,8 @@
 # Storyboard · 分镜
 
-Four films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from
+Five films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from
 `site/data/films/<id>.clock.<lang>.json` (built by `scripts/build-films.mjs`). Every frame is `Scene(stateAt(t))`;
-boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json` (source `tools/films_src.py`).
+boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json` (source `tools/films_src.py`; the 算法 film from `scripts/make-algo-film.mjs`).
 
 ## 科普 · 哪里会堵 · Popular science · Where will it jam?
 
@@ -57,6 +57,25 @@ silent reading film with the original score; captions timed by reading speed. Du
 | 03 按面积的 RUDY | a07 | flip | 1:30.1 | 1:30.1 | 排序反过来 · The ranking flips | 用模型 A，展开的最大溢出是 5.54，超过聚集的 5。 |
 | 04 局限 | a08 | limits | 1:43.4 | 1:43.4 | 它不能告诉你什么 · What it cannot tell you | RUDY 是布线之前的估计，不是布线结果。 |
 | 04 局限 | a09 | takeaway | 2:02.8 | 2:02.8 | 小结 · Summary | 一个线网，一个盒子；格子平分 HPWL，需求总和等于 HPWL 总和。 |
+
+## 算法 · 从估计到协商布线 · Algorithm · From estimate to negotiated routing
+
+silent reading film with the original score; captions timed by reading speed. Duration zh 4:03.4, en 4:03.4.
+
+| Ch | Cue | Scene | zh start | en start | Title | First line (zh) |
+|---|---|---|---|---|---|---|
+| 01 一 · RUDY 估计 | g00 | router_walk | 0:00.0 | 0:00.0 | 算法：从 RUDY 估计到协商布线 · The algorithm: from the RUDY estimate to negotiated routing | RUDY 在布线之前猜哪里会挤。真正的布线器又是怎样把线放下去的？ |
+| 01 一 · RUDY 估计 | g01 | router_walk | 0:15.4 | 0:15.4 | 一个小例子：6 × 4 个格，容量 1 · A tiny example: 6 × 4 tiles, capacity 1 | 5 个线网、11 个引脚，放在 6 × 4 个布线格里（引脚按所在的格画在格中心）。 |
+| 01 一 · RUDY 估计 | g02 | router_walk | 0:30.4 | 0:30.4 | RUDY：布线之前的估计 · RUDY: the estimate before routing | 布线之前，RUDY 先估计：每个线网的 HPWL 平均分给它盒子里的格（本课的模型 P，这里以格为单位）。 |
+| 02 二 · 拆分与模式 | g03 | router_walk | 0:52.5 | 0:52.5 | 拆成两点连接 · Split into two-pin connections | 布线器先把多引脚线网拆成两引脚连接：N1 的三个引脚用曼哈顿最小生成树拆成 (0, 0)–(2, 2) 和 (2, 2)–(4, 2)。 |
+| 02 二 · 拆分与模式 | g04 | router_walk | 1:09.0 | 1:09.0 | 几种形状，按边算代价 · A few shapes, priced edge by edge | 每个连接只在几种“模式”里挑：两种 L 形、盒子里的 Z 形、最多绕出盒子 2 格的 U 形。 |
+| 03 三 · 协商 | g05 | router_walk | 1:37.3 | 1:37.3 | 第 1 轮结束 · End of round 1 | 第 1 轮：按顺序给 6 个连接各挑一次。 |
+| 03 三 · 协商 | g06 | router_walk | 1:58.8 | 1:58.8 | 第 2 轮：拆线重布 · Round 2: rip up and reroute | 第 2 轮，pf 翻倍到 1。 |
+| 03 三 · 协商 | g07 | router_walk | 2:22.9 | 2:22.9 | 第 2 轮结束 · End of round 2 | 第 2 轮结束：改道的有 N11 → L₂、N12 → U y=3、N51 → L₁。 |
+| 03 三 · 协商 | g08 | router_walk | 2:34.5 | 2:34.5 | 第 3 轮：拆线重布 · Round 3: rip up and reroute | 第 3 轮，pf 翻倍到 2。 |
+| 03 三 · 协商 | g09 | router_walk | 2:58.7 | 2:58.7 | 第 3 轮结束 · End of round 3 | 第 3 轮结束：改道的有 N12 → L₁、N31 → U y=3。溢出 0，所有连接都放下了，停止。 |
+| 04 四 · 对照 | g10 | router_walk | 3:07.9 | 3:07.9 | 估计和布线结果并排 · Estimate and routed result side by side | 左边是 RUDY 的估计，右边是布线后每格的实际用量（每条格边的用量平分给它两边的格）。 |
+| 04 四 · 对照 | g99 | router_walk | 3:44.9 | 3:44.9 | 小结 · Summary | RUDY 一遍扫完，便宜到布局的每一步都能用；布线器协商了 3 轮，溢出 3 → 2 → 0，用线 24 格，比 HPWL 之和 22 多。 |
 
 ## 实验演示 · RUDY 实验台 · Lab walkthrough · The RUDY lab
 

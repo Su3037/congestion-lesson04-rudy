@@ -371,6 +371,34 @@
    }
   },
   {
+   "id": "algorithm",
+   "fig": {
+    "router": "rip3"
+   },
+   "zh": {
+    "title": "算法拆解：协商布线",
+    "bullets": [
+     "RUDY：每个线网的 HPWL 平均分给盒子里的格，一遍扫完",
+     "布线器：用最小生成树把线网拆成两点连接",
+     "每个连接比较 L、Z、U 形，边代价 (1 + 历史) × (1 + pf × 超出)",
+     "每轮拆线重布；超容量的边历史 + 1，pf 翻倍",
+     "例子：溢出 3 → 2 → 0，用线 24 格，HPWL 之和 22"
+    ],
+    "notes": "这一页是 03.8 节的小例子。RUDY 只扫一遍，布线器要一轮一轮协商：拥挤的边越来越贵，总有连接愿意绕开。图里是第 3 轮：N31 的原路要 14，绕到上面的 U 形只要 6，于是让路，溢出降到 0。"
+   },
+   "en": {
+    "title": "The algorithm: negotiated routing",
+    "bullets": [
+     "RUDY: each net’s HPWL shared over its box, in one pass",
+     "Router: split nets into two-pin connections by an MST",
+     "Each picks an L, Z or U; edge cost (1 + history) × (1 + pf × excess)",
+     "Rip up and reroute every round; history + 1 on overflowed edges, pf doubles",
+     "Example: overflow 3 → 2 → 0, 24 tiles of wire, HPWL sum 22"
+    ],
+    "notes": "This is the small example of part 03.8. RUDY makes one pass; the router negotiates round after round: crowded edges keep getting dearer until some connection gives way. The figure is round 3: N31’s old path costs 14, the U over the top costs 6, so it moves and overflow drops to 0."
+   }
+  },
+  {
    "id": "limits",
    "fig": null,
    "zh": {

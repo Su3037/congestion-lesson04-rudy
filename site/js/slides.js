@@ -3,6 +3,7 @@ import {prepareFixtures, makeState} from './domain.js';
 import {Board, escapeText as E} from './board.js';
 import {TEXT} from './content.js';
 import {heatSvg, agreement, AGREE} from './atscale.js';
+import {routerFrames, drawRouter} from './router-walk.js';
 
 let ATSCALE = null;
 
@@ -13,6 +14,7 @@ export function slideFigure(fixtures, spec, lang) {
     const A = TEXT[lang].atscale, ex = ATSCALE.example;
     return `<div class="s-scale">${heatSvg(ex.P, 'heat', A.mapP)}${heatSvg(ex.routed, 'heat', A.mapR)}${heatSvg(agreement(ex.P, ex.routed), 'agree', A.mapAgree)}<ul class="s-key">${[['both', A.keyBoth], ['est', A.keyEst], ['ref', A.keyRef]].map(([k, l]) => `<li><span style="background:${AGREE[k]}"></span>${E(l)}</li>`).join('')}</ul></div>`;
   }
+  if (spec.router) return drawRouter(routerFrames().frames.find(f => f.id === spec.router), {lang, width: 680, height: 520});
   const fx = fixtures[spec.fixture];
   const st = makeState(fx, spec.placement, {selectedNet: spec.selectedNet ?? null, layer: spec.layer ?? 'demand', model: spec.model ?? 'P', ...(spec.capacity ? {capacity: spec.capacity} : {}), ...(spec.upto !== undefined ? {upto: spec.upto} : {})});
   const view = {...st, showBoxes: spec.showBoxes ?? 'none', visibleNets: spec.visibleNets, highlights: spec.highlights ?? {}};

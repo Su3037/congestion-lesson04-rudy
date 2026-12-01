@@ -5,6 +5,7 @@ import {Board, netColor, escapeText as E} from './board.js';
 import {heatSvg, agreement, AGREE} from './atscale.js';
 import {TEXT, REPO, TEACHER} from './content.js';
 import {createLab} from './lab.js';
+import {stepperHtml, wireStepper} from './router-stepper.js';
 import {createPlayer} from './player.js';
 import {CHALLENGES, grade} from './grade.js';
 
@@ -91,6 +92,7 @@ function atScale() {
 
 function partBody(id, fixtures) {
   if (id === 'atscale') return atScale();
+  if (id === 'algorithm') return `<p>${T.algo.intro}</p>${stepperHtml(T, lang)}${T.algo.parts.map(([h, p]) => `<h4>${h}</h4><p>${p}</p>`).join('')}<p class="callout">${T.algo.cost}</p><p class="small muted">${T.algo.filmNote}</p>`;
   if (id === 'background') return T.background.map(p => `<p>${p}</p>`).join('');
   if (id === 'definitions') return `<div class="defs">${T.defs.map(d => `<article class="def"><div class="fig">${figure(fixtures, d.fig)}</div><h4>${d.term}</h4><p>${d.text}</p></article>`).join('')}</div>`;
   if (id === 'worked') return `<p>${T.workedIntro}</p>${workedTable(fixtures)}${demandGrid(fixtures)}<p class="callout">${T.workedNote}</p>`;
@@ -253,6 +255,7 @@ async function main() {
   wireChallenges(app.querySelector('#challenges'), fixtures, lab);
   wireQuiz(app.querySelector('#quiz'));
   wireSlides(app.querySelector('#slides'), slidesManifest);
+  window.algoStepper = wireStepper(app.querySelector('[data-k="algo-walk"]'), T, lang);
   wireNav();
   await createPythonLab(app.querySelector('[data-python-lab]'), {lang});
   await window.rudyPlayer.ready.catch(e => console.error(e));

@@ -13,20 +13,21 @@ export const TEXT = {
     facts: [['课程', 'eda-learning · learn_congestion'], ['课次', 'Lesson 04 · RUDY'], ['例子', '老师的 tiny_cong（12 × 8 芯片，4 × 2 格，6 个线网）'], ['语言', '中文 · English']],
     problemTitle: '问题',
     problem: [['输入', '芯片尺寸、布线格划分（GCell）、每格容量 C，以及引脚坐标和线网列表。'], ['输出', '每个格子的布线需求 demand[x][y]，以及比值、溢出和它们的汇总（总溢出、最大溢出、溢出格数）。'], ['目标', '在布线之前，快速指出哪些区域可能拥挤，给布局一个可比较的反馈。'], ['约束', '输入必须合法：网格要正好铺满芯片，容量大于 0，引脚在芯片内、坐标有限，线网不空、无重复引脚；否则报错，不返回看似正常的零。'], ['假设', '引脚是点；每个线网只用它的包围盒；线长按 HPWL 估计；模型 P 平均分配，不分方向、不分金属层。'], ['结束条件', '每个线网处理一次，需求图即为结果；容量只在最后用来读出比值与溢出。']],
-    filmsTitle: '四部影片',
-    filmsIntro: '顺序：科普 → 精讲 → 进阶 → 实验演示。每一帧都由下方实验台使用的同一套模型和图板代码画出；暂停后可以把<b>这一帧的真实坐标</b>带进实验台。',
+    filmsTitle: '五部影片',
+    filmsIntro: '顺序：科普 → 精讲 → 进阶 → 算法 → 实验演示。每一帧都由下方实验台使用的同一套模型和图板代码画出；暂停后可以把<b>这一帧的真实坐标</b>带进实验台。',
     films: {
       story: {label: '科普', why: '先不讲公式：修路之前怎样猜哪里会堵车，引出“把一趟出行摊进它的矩形”这个想法，再看它在芯片上为什么必须便宜、又为什么不完整。配乐剪辑。'},
       concise: {label: '精讲', why: '从布线格到一个线网的盒子、平均分配、叠成需求图，再到容量与溢出和伪代码：一遍讲清 RUDY 怎么算。中英文配音各一版。'},
       advanced: {label: '进阶', why: '压在格子边线上的点、两种摆法的比较、改变容量，以及按面积分的 RUDY 为什么会让结论反过来。'},
+      algo: {label: '算法', why: '从 RUDY 的估计到真正布线：拆成两点连接、L/Z/U 模式与边代价、一轮一轮拆线重布直到没有溢出，再和估计对照。对应 03.8 节，无旁白，字幕中英文。'},
       lab: {label: '实验演示', why: '实验台怎么用：选线网、拖动引脚、键盘、逐个加入线网、切换图层与容量、从影片接过一帧、挑战与 Python 练习。中英文配音各一版。'},
     },
     filmLang: '影片语言', filmMissingOne: '这部影片尚未生成或无法加载。',
     lessonTitle: '讲解',
     outcomesTitle: '学完这一课，你能够',
-    outcomes: ['说明为什么布局阶段需要拥塞估计，以及它和 HPWL 总和的区别。', '对任意线网求包围盒和两个角所在的格，按“端点格”规则数出选中的格子。', '用模型 P 把 HPWL 平均分给选中的格，叠出整张需求图，并验证需求总和等于 HPWL 总和。', '用容量读出比值和溢出，计算总溢出、最大溢出和溢出格数，并说明容量不改变需求。', '比较两种摆法时先说明指标，解释边界规则和按面积分的模型 A 怎样改变结论。', '用 Python 写出先验证、再计算的 RUDY 函数，并通过检查脚本。'],
-    meta: '中文为主 · 英文术语 · 四部影片（科普、精讲、进阶、实验演示）· 所有图和动画由代码绘制',
-    parts: [['background', '背景：线长够了，为什么还要看拥塞'], ['definitions', '定义（先定义，再使用）'], ['worked', '完整算一遍：老师的展开布局'], ['capacity', '容量、比值与溢出'], ['compare', '比较摆法：指标、边界与模型'], ['pseudocode', '伪代码与解释']],
+    outcomes: ['说明为什么布局阶段需要拥塞估计，以及它和 HPWL 总和的区别。', '对任意线网求包围盒和两个角所在的格，按“端点格”规则数出选中的格子。', '用模型 P 把 HPWL 平均分给选中的格，叠出整张需求图，并验证需求总和等于 HPWL 总和。', '用容量读出比值和溢出，计算总溢出、最大溢出和溢出格数，并说明容量不改变需求。', '比较两种摆法时先说明指标，解释边界规则和按面积分的模型 A 怎样改变结论。', '用 Python 写出先验证、再计算的 RUDY 函数，并通过检查脚本。', '说明协商布线器怎样拆分线网、按模式挑路、用历史和 pf 让拥挤的边越来越贵，并把布线结果和 RUDY 估计对照。'],
+    meta: '中文为主 · 英文术语 · 五部影片（科普、精讲、进阶、算法、实验演示）· 所有图和动画由代码绘制',
+    parts: [['background', '背景：线长够了，为什么还要看拥塞'], ['definitions', '定义（先定义，再使用）'], ['worked', '完整算一遍：老师的展开布局'], ['capacity', '容量、比值与溢出'], ['compare', '比较摆法：指标、边界与模型'], ['pseudocode', '伪代码与解释'], ['atscale', '放大到真实规模：RUDY 预测得准吗？'], ['algorithm', '算法拆解：从 RUDY 估计到协商布线']],
     background: [
       '上一课的 <b>HPWL（半周长线长）</b>回答“线大概有多长”。但两个总线长相同的布局，可能一个把线均匀铺开，另一个把线全挤在同一块区域。布线器在挤的地方要绕路、换层，甚至失败。所以布局阶段还需要回答第二个问题：<b>线会挤在哪里？</b>',
       '真正的答案要等布线做完才知道，而布线又慢又贵。<b>RUDY（Rectangular Uniform wire DensitY，矩形均匀布线密度）</b>是一个便宜的估计：每个线网只看它的包围盒，假设它的导线均匀地铺在盒子里。把所有线网叠起来，就得到一张“需求图”，亮的地方就是可能拥挤的地方。',
@@ -76,6 +77,28 @@ export const TEXT = {
     overflow ← max(0, demand − C)
     return demand, ratio, overflow`,
     pseudoNotes: ['先验证再计算：老师的辅助代码遇到未知引脚会跳过，得到一张看起来正常、其实缺了线网的图。本课直接报错。', '格下标先向下取整再夹紧：x = 3 属于第 1 列，x = 12 被夹回最后一列。这条规则必须写清楚，否则不同实现的数字不同。', '重合的引脚 HPWL = 0，选中 1 格、加 0；它不会产生除以 0。', '每个线网处理一次，代价与“引脚数 + 选中格数”之和成正比。', '容量只在最后使用；改变容量不需要重算需求。', '模型 A（按面积）在这一步换成 hpwl × 重叠面积 / 盒子面积，另有水平、垂直两张图；退化成线段的盒子按长度分配（本课的教学规则）。'],
+    atscale: {
+      intro: '课堂上的六个引脚太小，回答不了“RUDY 准不准”这个问题。这一节把同样的估计放大到 32 × 24 个格、约 2400 个线网的合成布局上，再用一个为本课写的小型全局布线器真的布一遍，逐格比较“估计的需求”和“布线器实际用掉的线”。',
+      missing: '数据文件 data/atscale.json 未能加载。',
+      setup: r => `每个布局有 ${r.nets} 个线网、${r.pins} 个引脚，按最小生成树拆成 ${r.connections} 段两点连接；水平边容量 ${r.capH}，垂直边容量 ${r.capV}（每条格边能过的线数）。布线器对每段连接比较 L 形、Z 形，以及绕出包围盒最多 3 格的 U 形路径，按 PathFinder 的办法拆线重布 6 轮；布完仍有 ${r.routedOverflow} 单位溢出，说明这些布局确实拥挤。`,
+      mapP: '模型 P 估计的需求', mapR: '布线器实际用量', mapAgree: '各自最挤的 10% 格子是否重合',
+      keyBoth: '两边都判为热点', keyEst: '只有 RUDY 判为热点', keyRef: '只有布线器发现的热点',
+      tableIntro: n => `${n} 个随机布局上的平均值，括号里是最小到最大。Spearman ρ 只比较排名：ρ = 1 表示两张图把格子排成完全相同的顺序。热点命中率：RUDY 排在前 10% 的格子里，有多少也在布线器的前 10%。`,
+      th: ['估计方法', 'ρ（全部格）', 'ρ（最忙的一半格）', '前 10% 热点命中率'],
+      names: {P: '模型 P（平均分）', A: '模型 A（按面积，DREAMPlace 公式）', 'A+RISA': '模型 A × RISA 系数', pinDensity: '引脚密度（对照）'},
+      findings: (S, runs) => {
+        const avg = f => runs.reduce((a, r) => a + f(r), 0) / runs.length;
+        const short = 100 * (1 - avg(r => r.sum.P / r.sum.routedWire)), risa = 100 * (1 - avg(r => r.sum['A+RISA'] / r.sum.routedWire));
+        return [
+          `<b>整张图上排得很准。</b>哪里有线、哪里空，RUDY 一眼就能分清：模型 P 的 ρ = ${S.spearman.P.mean.toFixed(2)}，而只数引脚的对照只有 ${S.spearman.pinDensity.mean.toFixed(2)}。`,
+          `<b>难的是“忙的地方谁更忙”。</b>只看最忙的一半格，ρ 降到 ${S.spearmanBusy.P.mean.toFixed(2)}；布线器最挤的 10% 格子，平均只有 ${Math.round(100 * S.hotspot10.P.mean)}% 被 RUDY 找到（最差的布局只有 ${Math.round(100 * S.hotspot10.P.min)}%）。`,
+          `<b>错在哪里？拆开来看。</b>换三个版本的布线器再比一次：完全不拥挤、每段连接只走第一条 L 形时，热点命中率是 ${Math.round(100 * S.ablation.firstL.hotspot10.mean)}%；允许在包围盒里协商换路时是 ${Math.round(100 * S.ablation.inBox.hotspot10.mean)}%；再允许绕出盒子时是 ${Math.round(100 * S.ablation.full.hotspot10.mean)}%。命中率几乎不变，说明漏掉热点的主要原因不是绕线，而是 RUDY 的基本假设本身：真实的线是一条条具体的路径，集中在某几行某几列上，而不是均匀铺满整个盒子。绕线的影响体现在排名上：协商时线在盒子里被摊开，图更像 RUDY（忙格 ρ = ${S.ablation.inBox.spearmanBusy.mean.toFixed(2)}）；一旦允许绕出盒子，ρ 又降回 ${S.ablation.full.spearmanBusy.mean.toFixed(2)}。`,
+          `<b>总量偏少。</b>HPWL 总和平均比布线器实际用掉的线少 ${short.toFixed(1)}%：多引脚线网要用一棵树把所有引脚连起来（这里用最小生成树），它比半周长长，绕路又会再加长。RISA 系数把差距缩小到 ${risa.toFixed(1)}%，但它只是给每个线网乘一个常数，几乎不改变格子的排名，所以 ρ 和命中率基本不变。`,
+          `<b>模型 P 和模型 A 的差距（约 ${Math.abs(S.spearman.P.mean - S.spearman.A.mean).toFixed(2)}）比不同布局之间的波动小得多</b>，这组实验不能说明哪一个更好。`,
+        ];
+      },
+      caveat: '这个布线器是为本课写的教学版本：只有一层、只走 L、Z、U 形图样，没有通孔、没有分层容量，也不是 OpenROAD 的 FastRoute；布局是合成的，不是真实设计。所以这些数字说明的是 RUDY <b>会以什么方式出错</b>，而不是它在工业设计上的精度。真实的评估要拿 OpenROAD 的全局布线拥塞报告或 CircuitNet 数据集来做。复现：<code>python3 research/at-scale/rudy_vs_router.py</code>（约 1 分钟，结果见 <code>research/at-scale/results.md</code>）。',
+    },
     mistakesTitle: '易错点',
     mistakes: [
       ['只看 HPWL 总和', '展开与聚集的需求总和 34 与 7 就是它们的线长；总数说不出哪里挤。看图，看最大溢出。'],
@@ -86,6 +109,19 @@ export const TEXT = {
       ['用溢出总量判断“更好”而不说明指标', '聚集总溢出 5 比展开 22 小，但它有一个格要承担 7；按最挤一格，展开更好。'],
       ['认为 RUDY 就是布线结果', 'RUDY 不走线、不分层、不分方向；多引脚线网实际更长（RISA 系数）。它是布线前的快速估计。'],
     ],
+    algoTitle: '算法拆解：从 RUDY 估计到协商布线',
+    algo: {
+      intro: '03.7 用一个小型全局布线器检验了 RUDY。这个布线器到底怎样工作？这一节在一个小例子上一步一步走一遍：6 × 4 个格、5 个线网、每条格边只能过 1 条线。先看 RUDY 的估计，再把线网拆成两点连接，按几种形状挑路，一轮一轮拆线重布，直到没有溢出，最后把布线结果和估计放在一起比。下面的演示每一帧都来自程序实际运行的记录；可以逐步看，也可以自动播放。',
+      stepper: {first: '回到开始', prev: '上一步', next: '下一步', play: '自动播放', pause: '暂停', count: (i, n) => `第 ${i} / ${n} 步`, code: '协商布线（PathFinder 式）'},
+      parts: [
+        ['第一步：RUDY 只扫一遍', '对每个线网求包围盒，把它的 HPWL 平均分给盒子里的格，再把所有线网叠起来（03.2 的模型 P）。它不画线、不看别的线网占了哪里，也不看容量；时间约为所有盒子面积之和。正因为便宜，布局器才能在每一次移动单元之后都重新估一遍。'],
+        ['第二步：把线网拆成两点连接', '布线器一次只连两个点。多引脚线网先用曼哈顿最小生成树（Prim 算法）拆成 k − 1 段连接。生成树比半周长长，这是“布线总长大于 HPWL 之和”的第一个来源；第二个来源是后面的绕路。'],
+        ['第三步：只比几种形状，按边算代价', '这个布线器不在全图上搜最短路，只比较几种“模式”：两种 L 形、包围盒里的 Z 形、绕出盒子最多 d 格的 U 形。一条路的代价是它经过的每条格边的代价之和：<code>b(e) = (1 + h(e)) × (1 + pf × max(0, u(e) + 1 − C))</code>。前一项的历史 h(e) 记得这条边以前挤过；后一项是眼前的罚款：如果放下这条线就会超过容量 C，按超出的量加价，系数是 pf。'],
+        ['第四步：协商——拆线重布、pf 翻倍、历史累加', '每一轮按顺序把每个连接拆掉，再在当前的用量下重新挑最便宜的路。一轮结束时，每条仍然超容量的边历史加 1；下一轮 pf 翻倍。开始时罚款很轻，大家都走最短的路；越往后，拥挤的边越贵，总有连接愿意绕开，直到没有溢出或轮数用完。这就是 PathFinder（McMurchie 与 Ebeling，1995）的协商拥塞思想；FastRoute、NCTU-GR 等真实的全局布线器也用它，只是找路换成了迷宫搜索等更强的方法，还要处理多层和通孔。'],
+      ],
+      cost: '代价对比：RUDY 每个线网只涂一次盒子；布线器每一轮要给每个连接比较十几种模式，每种模式要累加整条路上的边代价，还要跑好几轮，大设计上还要做迷宫搜索。所以布局阶段每一步都用 RUDY 这样的估计，只在关键的时候才真正跑一次全局布线。小例子里也能看到两者的关系：RUDY 指出的热点块大致对，但块里哪一格最挤，要等布线器协商完才知道。',
+      filmNote: '同一个演示也做成了一部无旁白的短片：见上方影片区的“算法”片。',
+    },
     limitsTitle: '局限（这个估计不能告诉你什么）',
     limits: ['它不是布线结果：不考虑绕线、通孔、金属层与布线方向；模型 P 也不区分水平与垂直需求。', 'HPWL 低估多引脚线网的真实线长；DREAMPlace 会按引脚数乘 RISA 系数（例如 4 引脚 1.0828），本课的模型 P 与模型 A 都不乘。', '均匀分布是假设：真实导线集中在盒子边缘或某些通道里，盒子中间未必真有线。', '容量在真实工具中来自布线轨道数，并且分层、分方向；这里的 C = 2 只是教学用的单一数值。', '它只是指出“可能挤”的地方；是否真的拥塞，要用全局布线去验证。'],
     challengesTitle: '挑战',
@@ -155,20 +191,21 @@ export const TEXT = {
     facts: [['Course', 'eda-learning · learn_congestion'], ['Lesson', 'Lesson 04 · RUDY'], ['Example', "the teacher's tiny_cong (12 × 8 chip, 4 × 2 tiles, 6 nets)"], ['Languages', '中文 · English']],
     problemTitle: 'The problem',
     problem: [['Input', 'Chip size, the routing-tile grid (GCells), a capacity C per tile, pin coordinates and a list of nets.'], ['Output', 'The routing demand of every tile, demand[x][y], plus ratio, overflow and their summaries (total, max, tiles over).'], ['Objective', 'Point out, before routing, which regions are likely to be crowded: comparable feedback for placement.'], ['Constraints', 'Input must be valid: the grid tiles the chip exactly, capacity > 0, pins inside the chip with finite coordinates, nets non-empty without repeated pins; otherwise it is an error, never a reassuring zero.'], ['Assumptions', 'Pins are points; each net is only its bounding box; wirelength is estimated by HPWL; model P shares equally, with no direction or metal layer.'], ['Stop condition', 'Each net is processed once; the demand map is the result. Capacity is only used at the end to read ratio and overflow.']],
-    filmsTitle: 'Four films',
-    filmsIntro: 'In order: popular science → concise → advanced → lab walkthrough. Every frame is drawn by the same model and board code as the lab below; pause and take <b>this frame’s actual coordinates</b> into the lab.',
+    filmsTitle: 'Five films',
+    filmsIntro: 'In order: popular science → concise → advanced → algorithm → lab walkthrough. Every frame is drawn by the same model and board code as the lab below; pause and take <b>this frame’s actual coordinates</b> into the lab.',
     films: {
       story: {label: 'Popular science', why: 'No formulas first: how a planner guesses traffic jams before the roads exist leads to the idea of spreading each trip over its rectangle, then why a chip needs this to be cheap, and why it is incomplete. Cut to music.'},
       concise: {label: 'Concise', why: 'From routing tiles to one net’s box, equal shares, the stacked demand map, capacity and overflow, and pseudocode: how RUDY is computed, in one pass. Narrated in Chinese and in English.'},
       advanced: {label: 'Advanced', why: 'Points on tile edges, comparing two layouts, changing capacity, and why area-weighted RUDY can flip a conclusion.'},
+      algo: {label: 'Algorithm', why: 'From the RUDY estimate to real routing: two-pin connections, L/Z/U patterns and edge costs, round after round of rip-up and reroute until nothing overflows, then a comparison with the estimate. Goes with part 03.8; silent, with captions.'},
       lab: {label: 'Lab walkthrough', why: 'How to use the lab: pick a net, drag pins, keyboard, add nets one by one, switch layers and capacity, take a frame from a film, challenges and the Python pack. Narrated in Chinese and in English.'},
     },
     filmLang: 'Film language', filmMissingOne: 'This film has not been rendered yet or could not be loaded.',
     lessonTitle: 'Lesson',
     outcomesTitle: 'After this lesson you can',
-    outcomes: ['Explain why placement needs a congestion estimate, and how it differs from total HPWL.', 'Find a net’s bounding box and the tiles of its two corners, and count the selected tiles with the endpoint-tile rule.', 'Share HPWL equally over the selected tiles (model P), stack the full demand map, and check that it sums to total HPWL.', 'Read ratio and overflow against a capacity, compute total and max overflow and the tiles over, and explain that capacity never changes demand.', 'Name the metric before comparing layouts, and explain how the edge rule and area-weighted model A change conclusions.', 'Write a RUDY function in Python that validates before it computes, and pass the checker.'],
-    meta: 'Chinese-first lesson with a full English edition · four films (popular, concise, advanced, lab walkthrough) · every diagram and animation is drawn by code',
-    parts: [['background', 'Background: why look at congestion when we have wirelength'], ['definitions', 'Definitions (defined before use)'], ['worked', 'Worked example: the teacher’s spread layout'], ['capacity', 'Capacity, ratio and overflow'], ['compare', 'Comparing layouts: metric, edge rule and model'], ['pseudocode', 'Pseudocode, explained']],
+    outcomes: ['Explain why placement needs a congestion estimate, and how it differs from total HPWL.', 'Find a net’s bounding box and the tiles of its two corners, and count the selected tiles with the endpoint-tile rule.', 'Share HPWL equally over the selected tiles (model P), stack the full demand map, and check that it sums to total HPWL.', 'Read ratio and overflow against a capacity, compute total and max overflow and the tiles over, and explain that capacity never changes demand.', 'Name the metric before comparing layouts, and explain how the edge rule and area-weighted model A change conclusions.', 'Write a RUDY function in Python that validates before it computes, and pass the checker.', 'Explain how a negotiated router splits nets, picks pattern paths, makes crowded edges dearer with history and pf, and compare its result with the RUDY estimate.'],
+    meta: 'Chinese-first lesson with a full English edition · five films (popular, concise, advanced, algorithm, lab walkthrough) · every diagram and animation is drawn by code',
+    parts: [['background', 'Background: why look at congestion when we have wirelength'], ['definitions', 'Definitions (defined before use)'], ['worked', 'Worked example: the teacher’s spread layout'], ['capacity', 'Capacity, ratio and overflow'], ['compare', 'Comparing layouts: metric, edge rule and model'], ['pseudocode', 'Pseudocode, explained'], ['atscale', 'At scale: does RUDY predict the router?'], ['algorithm', 'The algorithm: from the RUDY estimate to negotiated routing']],
     background: [
       'The previous lesson’s <b>HPWL (half-perimeter wirelength)</b> answers “how long will the wires be?”. But two placements with the same total can differ completely: one spreads its wires evenly, the other piles them into one region. In a crowded region the router must detour, change layers, or fail. So placement also needs a second answer: <b>where will the wires crowd?</b>',
       'The real answer only exists after routing, which is slow and expensive. <b>RUDY (Rectangular Uniform wire DensitY)</b> is a cheap estimate: each net looks only at its bounding box and assumes its wire is spread uniformly inside it. Stack all nets and you get a <b>demand map</b>; the bright regions are the likely crowded ones.',
@@ -218,6 +255,28 @@ export const TEXT = {
     overflow ← max(0, demand − C)
     return demand, ratio, overflow`,
     pseudoNotes: ['Validate before computing: the teacher’s helper skips an unknown pin and returns a normal-looking map with a net missing. This lesson raises an error.', 'Tile indices round down, then clamp: x = 3 belongs to column 1, x = 12 is clamped into the last column. The rule must be written down, or implementations disagree.', 'Coincident pins have HPWL 0, select 1 tile and add 0; no division by zero.', 'Each net is processed once; the cost is proportional to pins plus selected tiles.', 'Capacity is used only at the end; changing it needs no recomputation of demand.', 'Model A (by area) replaces the inner step with hpwl × overlap / box area, plus horizontal and vertical maps; a box that degenerates to a line is shared by length (this lesson’s stated rule).'],
+    atscale: {
+      intro: 'Six classroom pins are too few to ask whether RUDY is a good predictor. This section scales the same estimate up to synthetic placements of 32 × 24 tiles and about 2400 nets, routes them with a small global router written for this lesson, and compares estimated demand with the wire the router actually used, tile by tile.',
+      missing: 'The data file data/atscale.json could not be loaded.',
+      setup: r => `Each placement has ${r.nets} nets and ${r.pins} pins, split by a minimum spanning tree into ${r.connections} two-pin connections; horizontal edge capacity ${r.capH}, vertical ${r.capV} (wires per tile edge). For every connection the router compares L shapes, Z shapes and U shapes that leave the bounding box by up to 3 tiles, and rips up and reroutes everything for 6 rounds in the PathFinder style. ${r.routedOverflow} units of overflow remain, so these placements really are congested.`,
+      mapP: 'Demand estimated by model P', mapR: 'Wire the router used', mapAgree: 'Do the two top-10 % hotspot sets agree?',
+      keyBoth: 'hotspot in both', keyEst: 'RUDY only', keyRef: 'router only',
+      tableIntro: n => `Mean over ${n} random placements, with the minimum to maximum in brackets. Spearman ρ compares rankings only: ρ = 1 means both maps put the tiles in exactly the same order. Hotspot precision: of the tiles RUDY ranks in its top 10 %, the share that are also in the router’s top 10 %.`,
+      th: ['estimator', 'ρ (all tiles)', 'ρ (busiest half)', 'top-10 % hotspot precision'],
+      names: {P: 'model P (equal shares)', A: 'model A (by area, DREAMPlace formula)', 'A+RISA': 'model A × RISA factor', pinDensity: 'pin density (baseline)'},
+      findings: (S, runs) => {
+        const avg = f => runs.reduce((a, r) => a + f(r), 0) / runs.length;
+        const short = 100 * (1 - avg(r => r.sum.P / r.sum.routedWire)), risa = 100 * (1 - avg(r => r.sum['A+RISA'] / r.sum.routedWire));
+        return [
+          `<b>Across the whole die it ranks tiles well.</b> Where wire is and where it is not is easy: model P reaches ρ = ${S.spearman.P.mean.toFixed(2)}, while simply counting pins gives ${S.spearman.pinDensity.mean.toFixed(2)}.`,
+          `<b>The hard part is which busy tile is busiest.</b> Over the busiest half of the tiles ρ falls to ${S.spearmanBusy.P.mean.toFixed(2)}, and of the router’s worst 10 % only ${Math.round(100 * S.hotspot10.P.mean)}% are found by RUDY on average (${Math.round(100 * S.hotspot10.P.min)}% on the worst placement).`,
+          `<b>Where does it go wrong? Take it apart.</b> Compare against three versions of the router. With no congestion, each connection taking its first L shape, hotspot precision is ${Math.round(100 * S.ablation.firstL.hotspot10.mean)}%; negotiating paths inside each box gives ${Math.round(100 * S.ablation.inBox.hotspot10.mean)}%; also allowing detours outside the box gives ${Math.round(100 * S.ablation.full.hotspot10.mean)}%. Precision barely moves, so the missed hotspots come mainly not from detours but from RUDY’s basic assumption: real wires are particular paths that pile up on certain rows and columns, not a uniform layer over the whole box. Detours show up in the ranking instead: negotiation spreads wire inside the boxes and the map looks more like RUDY (busy-half ρ = ${S.ablation.inBox.spearmanBusy.mean.toFixed(2)}); once detours are allowed, ρ falls back to ${S.ablation.full.spearmanBusy.mean.toFixed(2)}.`,
+          `<b>It underestimates the total.</b> On average the HPWL sum is ${short.toFixed(1)}% below the wire the router used: a multi-pin net needs a tree through all its pins (here a minimum spanning tree), which is longer than half the box perimeter, and detours add more. RISA factors shrink the gap to ${risa.toFixed(1)}%, but they multiply each net by a constant, so they barely change the ranking: ρ and precision hardly move.`,
+          `<b>The gap between models P and A (about ${Math.abs(S.spearman.P.mean - S.spearman.A.mean).toFixed(2)}) is far smaller than the spread between placements</b>, so this experiment cannot say one is better.`,
+        ];
+      },
+      caveat: 'The router is a teaching version written for this lesson: one layer, only L, Z and U patterns, no vias, no per-layer capacity, and it is not OpenROAD’s FastRoute. The placements are synthetic, not real designs. So these numbers show <b>how</b> RUDY goes wrong, not how accurate it is on industrial designs. A real evaluation uses OpenROAD’s global-route congestion report or the CircuitNet dataset. Reproduce: <code>python3 research/at-scale/rudy_vs_router.py</code> (about a minute; results in <code>research/at-scale/results.md</code>).',
+    },
     mistakesTitle: 'Common mistakes',
     mistakes: [
       ['Looking only at total HPWL', 'The spread and cluster sums of demand, 34 and 7, are just their wirelengths; a total cannot say where it is crowded. Look at the map and the max overflow.'],
@@ -228,6 +287,19 @@ export const TEXT = {
       ['Calling a layout “better” without the metric', 'The cluster’s total overflow 5 is below the spread’s 22, yet one of its tiles must carry 7; by the worst tile the spread is better.'],
       ['Treating RUDY as a routing result', 'RUDY routes nothing and knows no layers or directions; multi-pin nets are really longer (RISA factors). It is a fast pre-routing estimate.'],
     ],
+    algoTitle: 'The algorithm: from the RUDY estimate to negotiated routing',
+    algo: {
+      intro: 'Part 03.7 tested RUDY against a small global router. How does that router actually work? This part walks through it step by step on a tiny example: 6 × 4 tiles, 5 nets, and room for only 1 wire on each tile edge. First the RUDY estimate, then splitting nets into two-pin connections, choosing paths among a few shapes, ripping up and rerouting round after round until nothing overflows, and finally the routed result next to the estimate. Every frame below is recorded from the program as it runs; step through it or press play.',
+      stepper: {first: 'Back to start', prev: 'Previous', next: 'Next', play: 'Play', pause: 'Pause', count: (i, n) => `Step ${i} / ${n}`, code: 'Negotiated routing (PathFinder style)'},
+      parts: [
+        ['Step 1: RUDY makes one pass', 'For every net, take its bounding box, share its HPWL equally over the tiles in the box, and stack all the nets (model P from 03.2). It draws no wires, ignores where other nets go, and ignores capacity; its time is about the total area of the boxes. Because it is that cheap, a placer can re-estimate after every move.'],
+        ['Step 2: split nets into two-pin connections', 'The router connects two points at a time. A multi-pin net is first split into k − 1 connections by a Manhattan minimum spanning tree (Prim’s algorithm). A spanning tree is longer than the half-perimeter, the first reason routed wirelength exceeds the HPWL sum; the second is the detours that come later.'],
+        ['Step 3: compare a few shapes, priced edge by edge', 'This router does not search the whole grid for a shortest path. It compares a few patterns: two Ls, Zs inside the bounding box, and Us that leave the box by up to d tiles. A path costs the sum over the tile edges it uses of <code>b(e) = (1 + h(e)) × (1 + pf × max(0, u(e) + 1 − C))</code>. The history h(e) remembers that the edge was crowded before; the second factor is the penalty now: if laying this wire would push the edge over its capacity C, it costs more by the excess, scaled by pf.'],
+        ['Step 4: negotiate by ripping up, doubling pf and adding history', 'Each round, every connection in turn is ripped up and given the cheapest path under the current usage. At the end of the round every edge still over capacity gets history + 1, and pf doubles for the next round. Early on the penalty is light and everyone takes the shortest path; later the crowded edges are dear enough that some connection gives way, until nothing overflows or the rounds run out. This is the negotiated-congestion idea of PathFinder (McMurchie and Ebeling, 1995); real global routers such as FastRoute and NCTU-GR use it too, with stronger path search (maze routing) plus layers and vias.'],
+      ],
+      cost: 'Cost: RUDY paints each net’s box once. The router compares a dozen or so patterns for every connection in every round, sums edge costs along every path, runs several rounds, and on large designs also runs maze searches. That is why placement uses an estimate like RUDY at every step and runs a real global route only at key moments. The tiny example shows how the two relate: RUDY finds the right hotspot block, but which tile in it ends up busiest is known only after the router has negotiated.',
+      filmNote: 'The same walkthrough is also a short silent film: see “Algorithm” in the films section above.',
+    },
     limitsTitle: 'Limits (what this estimate cannot tell you)',
     limits: ['It is not a routing result: no detours, vias, metal layers or routing directions; model P does not even separate horizontal from vertical demand.', 'HPWL underestimates multi-pin nets; DREAMPlace multiplies by a RISA factor by pin count (1.0828 for 4 pins). Neither model P nor model A in this lesson applies it.', 'Uniform spreading is an assumption: real wires run along box edges or particular channels; the middle of a box may stay empty.', 'In real tools capacity comes from routing tracks, per layer and per direction; C = 2 here is a single teaching number.', 'It only points to likely hot regions; whether they really congest is for global routing to check.'],
     challengesTitle: 'Challenges',

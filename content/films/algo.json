@@ -1,0 +1,349 @@
+{
+ "id": "algo",
+ "kind": "reading",
+ "title": {
+  "zh": "算法 · 从估计到协商布线",
+  "en": "Algorithm · From estimate to negotiated routing"
+ },
+ "chapters": {
+  "01": {
+   "zh": "一 · RUDY 估计",
+   "en": "I · The RUDY estimate"
+  },
+  "02": {
+   "zh": "二 · 拆分与模式",
+   "en": "II · Connections and patterns"
+  },
+  "03": {
+   "zh": "三 · 协商",
+   "en": "III · Negotiation"
+  },
+  "04": {
+   "zh": "四 · 对照",
+   "en": "IV · Side by side"
+  }
+ },
+ "cues": [
+  {
+   "id": "g00",
+   "chapter": "01",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 0,
+   "title": {
+    "zh": "算法：从 RUDY 估计到协商布线",
+    "en": "The algorithm: from the RUDY estimate to negotiated routing"
+   },
+   "lines": [
+    {
+     "zh": "RUDY 在布线之前猜哪里会挤。真正的布线器又是怎样把线放下去的？",
+     "en": "RUDY guesses where it will be crowded before routing. How does a real router lay the wires?",
+     "hold": 3
+    },
+    {
+     "zh": "这一片一步一步走：估计、拆分、挑路、一轮一轮地协商。",
+     "en": "Step by step: estimate, split, pick paths, and negotiate round after round.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "g01",
+   "chapter": "01",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 0,
+   "title": {
+    "zh": "一个小例子：6 × 4 个格，容量 1",
+    "en": "A tiny example: 6 × 4 tiles, capacity 1"
+   },
+   "lines": [
+    {
+     "zh": "5 个线网、11 个引脚，放在 6 × 4 个布线格里（引脚按所在的格画在格中心）。",
+     "en": "5 nets and 11 pins on 6 × 4 routing tiles (each pin drawn at the centre of its tile).",
+     "hold": 2.5
+    },
+    {
+     "zh": "相邻两格之间的“格边”只能走 1 条线：这就是容量。",
+     "en": "The edge between two neighbouring tiles carries at most 1 wire: that is the capacity.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g02",
+   "chapter": "01",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 1,
+   "title": {
+    "zh": "RUDY：布线之前的估计",
+    "en": "RUDY: the estimate before routing"
+   },
+   "lines": [
+    {
+     "zh": "布线之前，RUDY 先估计：每个线网的 HPWL 平均分给它盒子里的格（本课的模型 P，这里以格为单位）。",
+     "en": "Before routing, RUDY estimates: each net's HPWL is shared equally over the tiles of its box (this lesson's model P, in tile units).",
+     "hold": 2.5
+    },
+    {
+     "zh": "估计最挤的是 (2, 1)、(2, 2)、(3, 1)、(3, 2) 这 4 格，各 1.79。",
+     "en": "The busiest are the 4 tiles (2, 1), (2, 2), (3, 1), (3, 2), 1.79 each.",
+     "hold": 2.5
+    },
+    {
+     "zh": "估计只扫一遍，一根线都不画。",
+     "en": "One pass, and not a single wire drawn.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g03",
+   "chapter": "02",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 2,
+   "title": {
+    "zh": "拆成两点连接",
+    "en": "Split into two-pin connections"
+   },
+   "lines": [
+    {
+     "zh": "布线器先把多引脚线网拆成两引脚连接：N1 的三个引脚用曼哈顿最小生成树拆成 (0, 0)–(2, 2) 和 (2, 2)–(4, 2)。",
+     "en": "The router first splits multi-pin nets into two-pin connections: N1's three pins become (0, 0)–(2, 2) and (2, 2)–(4, 2) by a Manhattan minimum spanning tree.",
+     "hold": 2.5
+    },
+    {
+     "zh": "一共 6 个连接，要一个一个地找路。",
+     "en": "6 connections in all, each needing a path.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g04",
+   "chapter": "02",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 3,
+   "title": {
+    "zh": "几种形状，按边算代价",
+    "en": "A few shapes, priced edge by edge"
+   },
+   "lines": [
+    {
+     "zh": "每个连接只在几种“模式”里挑：两种 L 形、盒子里的 Z 形、最多绕出盒子 2 格的 U 形。",
+     "en": "Each connection chooses among a few patterns: two Ls, Zs inside the box, and Us that leave the box by up to 2 tiles.",
+     "hold": 2.5
+    },
+    {
+     "zh": "一条格边的代价 = (1 + 历史) × (1 + pf × 用了它就超出的量)。",
+     "en": "A tile edge costs (1 + history) × (1 + pf × the excess if used).",
+     "hold": 2.5
+    },
+    {
+     "zh": "第 1 轮 pf = 0.5：N41 的 8 种模式代价是 L₁ 8.5、L₂ 8.5、Z x=1 8.5、Z x=2 10、Z x=3 8.5、Z x=4 8、Z y=1 9、U y=3 10.5，选 Z x=4。",
+     "en": "Round 1, pf = 0.5: N41's 8 patterns cost L₁ 8.5, L₂ 8.5, Z x=1 8.5, Z x=2 10, Z x=3 8.5, Z x=4 8, Z y=1 9, U y=3 10.5; it takes Z x=4.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g05",
+   "chapter": "03",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 4,
+   "title": {
+    "zh": "第 1 轮结束",
+    "en": "End of round 1"
+   },
+   "lines": [
+    {
+     "zh": "第 1 轮：按顺序给 6 个连接各挑一次。",
+     "en": "Round 1: each of the 6 connections picks once, in order.",
+     "hold": 2.5
+    },
+    {
+     "zh": "挑的时候只看已经放下的线，所以先来的占了好位置。",
+     "en": "Each sees only the wires already laid, so early ones take the good spots.",
+     "hold": 2.5
+    },
+    {
+     "zh": "结果有 3 条格边超了容量（红色），总溢出 3。",
+     "en": "3 tile edges end over capacity (red), total overflow 3.",
+     "hold": 2.5
+    },
+    {
+     "zh": "这些边的“历史”各加 1，下一轮会更贵。",
+     "en": "Each of them gets history + 1, so it costs more next round.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g06",
+   "chapter": "03",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 5,
+   "title": {
+    "zh": "第 2 轮：拆线重布",
+    "en": "Round 2: rip up and reroute"
+   },
+   "lines": [
+    {
+     "zh": "第 2 轮，pf 翻倍到 1。",
+     "en": "Round 2, pf doubles to 1.",
+     "hold": 2.5
+    },
+    {
+     "zh": "轮到 N12：先把它原来的 L₁ 拆掉，再重新比较。",
+     "en": "N12's turn: rip up its old L₁ and compare again.",
+     "hold": 2.5
+    },
+    {
+     "zh": "原路现在要 5（经过有历史、已被占用的边），U y=3 只要 4，于是它改走 U y=3。",
+     "en": "The old path now costs 5 (edges with history, already taken); U y=3 costs 4, so it moves to U y=3.",
+     "hold": 2.5
+    },
+    {
+     "zh": "这就是“协商”：拥挤的地方越来越贵，总有连接愿意让路。",
+     "en": "That is the negotiation: crowded edges keep getting dearer until some connection gives way.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g07",
+   "chapter": "03",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 6,
+   "title": {
+    "zh": "第 2 轮结束",
+    "en": "End of round 2"
+   },
+   "lines": [
+    {
+     "zh": "第 2 轮结束：改道的有 N11 → L₂、N12 → U y=3、N51 → L₁。",
+     "en": "End of round 2: rerouted N11 → L₂, N12 → U y=3, N51 → L₁.",
+     "hold": 2.5
+    },
+    {
+     "zh": "还有 2 条格边超容量，溢出 2，接着下一轮。",
+     "en": "2 tile edges still over capacity, overflow 2: next round.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g08",
+   "chapter": "03",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 7,
+   "title": {
+    "zh": "第 3 轮：拆线重布",
+    "en": "Round 3: rip up and reroute"
+   },
+   "lines": [
+    {
+     "zh": "第 3 轮，pf 翻倍到 2。",
+     "en": "Round 3, pf doubles to 2.",
+     "hold": 2.5
+    },
+    {
+     "zh": "轮到 N31：先把它原来的 L₁ 拆掉，再重新比较。",
+     "en": "N31's turn: rip up its old L₁ and compare again.",
+     "hold": 2.5
+    },
+    {
+     "zh": "原路现在要 14（经过有历史、已被占用的边），U y=3 只要 6，于是它改走 U y=3。",
+     "en": "The old path now costs 14 (edges with history, already taken); U y=3 costs 6, so it moves to U y=3.",
+     "hold": 2.5
+    },
+    {
+     "zh": "这就是“协商”：拥挤的地方越来越贵，总有连接愿意让路。",
+     "en": "That is the negotiation: crowded edges keep getting dearer until some connection gives way.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g09",
+   "chapter": "03",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 8,
+   "title": {
+    "zh": "第 3 轮结束",
+    "en": "End of round 3"
+   },
+   "lines": [
+    {
+     "zh": "第 3 轮结束：改道的有 N12 → L₁、N31 → U y=3。溢出 0，所有连接都放下了，停止。",
+     "en": "End of round 3: rerouted N12 → L₁, N31 → U y=3. overflow 0, every connection fits: stop.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g10",
+   "chapter": "04",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 9,
+   "title": {
+    "zh": "估计和布线结果并排",
+    "en": "Estimate and routed result side by side"
+   },
+   "lines": [
+    {
+     "zh": "左边是 RUDY 的估计，右边是布线后每格的实际用量（每条格边的用量平分给它两边的格）。",
+     "en": "Left is RUDY's estimate, right is each tile's routed usage (every tile edge's usage split between its two tiles).",
+     "hold": 2.5
+    },
+    {
+     "zh": "布线总长 24 格，比 HPWL 之和 22 多 2：多出来的就是拆线网和绕路。",
+     "en": "The wires total 24 tiles, 2 more than the HPWL sum 22: that is the splitting and the detours.",
+     "hold": 2.5
+    },
+    {
+     "zh": "实际最忙的是 (3, 2)，用量 2，正落在 RUDY 标出的热点块里；可热点块里别的格，布线后并不都一样挤。",
+     "en": "The busiest routed tile is (3, 2), usage 2, right inside the hotspot block RUDY marked; the other tiles of that block do not all end up as crowded.",
+     "hold": 2.5
+    },
+    {
+     "zh": "RUDY 在布线前就指出了拥挤的区域，但具体哪一格最挤，要看布线器怎么协商。",
+     "en": "RUDY points at the crowded region before any routing, but which tile ends up busiest depends on how the router negotiates.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "g99",
+   "chapter": "04",
+   "layout": "board",
+   "scene": "router_walk",
+   "frame": 9,
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "RUDY 一遍扫完，便宜到布局的每一步都能用；布线器协商了 3 轮，溢出 3 → 2 → 0，用线 24 格，比 HPWL 之和 22 多。",
+     "en": "RUDY takes one pass, cheap enough for every placement step; the router negotiated for 3 rounds, overflow 3 → 2 → 0, using 24 tiles of wire, more than the HPWL sum 22.",
+     "hold": 4
+    },
+    {
+     "zh": "在网页的 03.8 节可以逐步重看这个过程。",
+     "en": "Step through it again in part 03.8 of the lesson page.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

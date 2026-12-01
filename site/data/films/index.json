@@ -84,6 +84,34 @@
   }
  },
  {
+  "id": "algo",
+  "kind": "reading",
+  "title": {
+   "zh": "算法 · 从估计到协商布线",
+   "en": "Algorithm · From estimate to negotiated routing"
+  },
+  "langs": {
+   "zh": {
+    "clock": "data/films/algo.clock.zh.json",
+    "video": "media/algo.zh.mp4",
+    "poster": "media/algo.zh.jpg",
+    "vtt": "media/algo.zh.vtt",
+    "chapters": "media/algo.chapters.zh.vtt",
+    "duration": 243.411,
+    "provisional": false
+   },
+   "en": {
+    "clock": "data/films/algo.clock.en.json",
+    "video": "media/algo.en.mp4",
+    "poster": "media/algo.en.jpg",
+    "vtt": "media/algo.en.vtt",
+    "chapters": "media/algo.chapters.en.vtt",
+    "duration": 243.411,
+    "provisional": false
+   }
+  }
+ },
+ {
   "id": "lab",
   "kind": "voice",
   "title": {

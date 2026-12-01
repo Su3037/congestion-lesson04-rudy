@@ -48,7 +48,11 @@ try {
     const ids = await page.evaluate(() => [...document.querySelectorAll('main section')].map(s => s.id));
     check('all ten numbered sections present in house order', JSON.stringify(ids) === JSON.stringify(['goals', 'films', 'lesson', 'slides', 'lab', 'challenges', 'quiz', 'python', 'mistakes', 'repro']), ids);
     check('lesson has its six parts', await page.evaluate(() => ['background', 'definitions', 'worked', 'capacity', 'compare', 'pseudocode'].every(id => document.querySelector(`#lesson #${id}`))));
-    check('four film cards in order 科普 → 精讲 → 进阶 → 实验演示', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#films .film-card')].map(b => b.dataset.film))) === '["story","concise","advanced","lab"]');
+    check('five film cards in order 科普 → 精讲 → 进阶 → 算法 → 实验演示', JSON.stringify(await page.evaluate(() => [...document.querySelectorAll('#films .film-card')].map(b => b.dataset.film))) === '["story","concise","advanced","algo","lab"]');
+    const algo0 = await page.evaluate(() => ({n: window.algoStepper.frames.length, count: document.querySelector('.algo-count').textContent, svg: Boolean(document.querySelector('.algo-fig svg'))}));
+    await page.click('[data-k="algo-walk"] [data-a="next"]');
+    const algo1 = await page.evaluate(() => ({count: document.querySelector('.algo-count').textContent, part: Boolean(document.querySelector('.lesson-part#algorithm')), code: document.querySelectorAll('.algo-pc li').length}));
+    check('03.8 router step-through draws a frame and moves on Next', algo0.svg && algo0.n >= 8 && algo0.count !== algo1.count && algo1.part && algo1.code === 8, {algo0, algo1});
     const worked = await page.evaluate(() => [...document.querySelectorAll('#worked tfoot b')].map(b => b.textContent));
     check('worked table total HPWL 34', worked[0] === '34', worked);
     check('lesson parts: worked, capacity and compare tables present', await page.evaluate(() => ['worked', 'capacity', 'compare'].every(id => document.querySelector(`#lesson #${id} table`))));

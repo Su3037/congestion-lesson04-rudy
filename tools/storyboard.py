@@ -8,10 +8,10 @@ KIND = {"music": "cut to “We Never (Remix)（若如初见）”, Hi Noise / �
         "reading": "silent reading film with the original score; captions timed by reading speed"}
 mmss = lambda t: f"{int(t // 60)}:{t % 60:04.1f}"
 out = ["# Storyboard · 分镜", "",
-       "Four films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from",
+       "Five films, each in a Chinese and an English version, 1920×1080, 30 fps. Times come from",
        "`site/data/films/<id>.clock.<lang>.json` (built by `scripts/build-films.mjs`). Every frame is `Scene(stateAt(t))`;",
-       "boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json` (source `tools/films_src.py`).", ""]
-for fid in ["story", "concise", "advanced", "lab"]:
+       "boards are drawn by the same `Board()` as the lab. Caption text: `content/films/<id>.json` (source `tools/films_src.py`; the 算法 film from `scripts/make-algo-film.mjs`).", ""]
+for fid in ["story", "concise", "advanced", "algo", "lab"]:
     s = json.loads((R / f"content/films/{fid}.json").read_text())
     c = {l: json.loads((R / f"site/data/films/{fid}.clock.{l}.json").read_text()) for l in ("zh", "en")}
     out += [f"## {s['title']['zh']} · {s['title']['en']}", "",

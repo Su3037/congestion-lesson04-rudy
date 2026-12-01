@@ -1,0 +1,50 @@
+WEBVTT
+
+g00
+00:00:00.000 --> 00:00:15.444
+I · The RUDY estimate · The algorithm: from the RUDY estimate to negotiated routing
+
+g01
+00:00:15.444 --> 00:00:30.400
+I · The RUDY estimate · A tiny example: 6 × 4 tiles, capacity 1
+
+g02
+00:00:30.400 --> 00:00:52.489
+I · The RUDY estimate · RUDY: the estimate before routing
+
+g03
+00:00:52.489 --> 00:01:09.000
+II · Connections and patterns · Split into two-pin connections
+
+g04
+00:01:09.000 --> 00:01:37.311
+II · Connections and patterns · A few shapes, priced edge by edge
+
+g05
+00:01:37.311 --> 00:01:58.756
+III · Negotiation · End of round 1
+
+g06
+00:01:58.756 --> 00:02:22.867
+III · Negotiation · Round 2: rip up and reroute
+
+g07
+00:02:22.867 --> 00:02:34.489
+III · Negotiation · End of round 2
+
+g08
+00:02:34.489 --> 00:02:58.711
+III · Negotiation · Round 3: rip up and reroute
+
+g09
+00:02:58.711 --> 00:03:07.867
+III · Negotiation · End of round 3
+
+g10
+00:03:07.867 --> 00:03:44.867
+IV · Side by side · Estimate and routed result side by side
+
+g99
+00:03:44.867 --> 00:04:03.411
+IV · Side by side · Summary
+

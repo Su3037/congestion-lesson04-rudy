@@ -15,7 +15,7 @@ _Last updated: 2026-11-23._
 
 Rebuilt in the course house style (decision D14): single page with ten numbered sections in zh and en; four films ×
 two languages with music (科普) and voiceover (精讲, 实验演示); lab with models P and A, layers, capacity, step-through
-and "Try this frame"; 7 challenges graded on the real lab state; 6-item quiz; 13 slides (PDF + PPTX, zh/en); Python
+and "Try this frame"; 7 challenges graded on the real lab state; 6-item quiz; 14 slides (PDF + PPTX, zh/en); Python
 pack (5 tasks, 26 cases). All earlier oracles (teacher code, DREAMPlace and OpenROAD kernels, exact Python,
 edge-case table) and the earlier core tests run against the new code. Results: `docs/verification.md`.
 
@@ -28,6 +28,9 @@ edge-case table) and the earlier core tests run against the new code. Results: `
    dump the DEF; compute RUDY per GCell with model A on the GCell grid OpenROAD uses; run `global_route
    -congestion_report_file`, read per-GCell usage; report Spearman ρ and top-10 % hotspot overlap. Alternatively
    CircuitNet 2.0 (RUDY features vs congestion labels).
+   *Partly done (2026-12-01):* lesson part 03.7 now compares the estimators with a small teaching router on
+   synthetic placements (`research/at-scale/rudy_vs_router.py`, results in `research/at-scale/results.md` and
+   `site/data/atscale.json`). The OpenROAD / CircuitNet comparison on real designs is still open.
 3. **Paper check.** Read Spindler & Johannes (DATE 2007) and confirm the degenerate-box handling and wire-width term
    against `docs/model-spec.md`.
 4. **Learner study.** `docs/learner-study.md`.

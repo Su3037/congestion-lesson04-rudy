@@ -2,8 +2,10 @@ import {createPythonLab} from '../python-lab/python-lab.js';
 // Page bootstrap: language, sections, figures, worked table, lab, film player, challenges, quiz, slides.
 import {prepareFixtures, makeState, analyse, fmt, frac} from './domain.js';
 import {Board, netColor, escapeText as E} from './board.js';
+import {heatSvg, agreement, AGREE} from './atscale.js';
 import {TEXT, REPO, TEACHER} from './content.js';
 import {createLab} from './lab.js';
+import {stepperHtml, wireStepper} from './router-stepper.js';
 import {createPlayer} from './player.js';
 import {CHALLENGES, grade} from './grade.js';
 
@@ -69,7 +71,28 @@ function compareTable(fixtures) {
   return `<div class="table-wrap"><table class="contrib"><thead><tr><th>${th.placement}</th><th>${th.model}</th><th>${th.hpwl}</th><th>${th.sum}</th><th>${th.total}</th><th>${th.max}</th><th>${th.count}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
+// 03.7 at scale: RUDY against a router (data from research/at-scale/rudy_vs_router.py, site/data/atscale.json)
+let ATSCALE = null;
+function atScale() {
+  const A = T.atscale;
+  if (!ATSCALE) return `<p>${A.intro}</p><p class="muted">${A.missing}</p>`;
+  const ex = ATSCALE.example, S = ATSCALE.summary;
+  const agree = agreement(ex.P, ex.routed);
+  const f = (o, d = 2) => `${o.mean.toFixed(d)} <span class="muted">(${o.min.toFixed(d)}–${o.max.toFixed(d)})</span>`;
+  const rows = ['P', 'A', 'A+RISA', 'pinDensity'].map(n => `<tr><td>${E(A.names[n])}</td><td>${f(S.spearman[n])}</td><td>${f(S.spearmanBusy[n])}</td><td><b>${f(S.hotspot10[n])}</b></td></tr>`).join('');
+  const run = ATSCALE.runs[0];
+  return `<p>${A.intro}</p><p>${A.setup(run)}</p>
+  <div class="scale-maps">${heatSvg(ex.P, 'heat', A.mapP)}${heatSvg(ex.routed, 'heat', A.mapR)}${heatSvg(agree, 'agree', A.mapAgree)}</div>
+  <p class="scale-key"><span style="--k:${AGREE.both}"></span>${A.keyBoth}<span style="--k:${AGREE.est}"></span>${A.keyEst}<span style="--k:${AGREE.ref}"></span>${A.keyRef}</p>
+  <p>${A.tableIntro(ATSCALE.seeds.length)}</p>
+  <div class="table-wrap"><table class="contrib"><thead><tr><th>${A.th[0]}</th><th>${A.th[1]}</th><th>${A.th[2]}</th><th>${A.th[3]}</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <ul>${A.findings(S, ATSCALE.runs).map(x => `<li>${x}</li>`).join('')}</ul>
+  <p class="callout">${A.caveat}</p>`;
+}
+
 function partBody(id, fixtures) {
+  if (id === 'atscale') return atScale();
+  if (id === 'algorithm') return `<p>${T.algo.intro}</p>${stepperHtml(T, lang)}${T.algo.parts.map(([h, p]) => `<h4>${h}</h4><p>${p}</p>`).join('')}<p class="callout">${T.algo.cost}</p><p class="small muted">${T.algo.filmNote}</p>`;
   if (id === 'background') return T.background.map(p => `<p>${p}</p>`).join('');
   if (id === 'definitions') return `<div class="defs">${T.defs.map(d => `<article class="def"><div class="fig">${figure(fixtures, d.fig)}</div><h4>${d.term}</h4><p>${d.text}</p></article>`).join('')}</div>`;
   if (id === 'worked') return `<p>${T.workedIntro}</p>${workedTable(fixtures)}${demandGrid(fixtures)}<p class="callout">${T.workedNote}</p>`;
@@ -197,6 +220,7 @@ async function main() {
   app.textContent = T.loading;
   const [fx, films] = await Promise.all([data('data/fixtures.json'), data('data/films/index.json')]);
   const slidesManifest = await data('slides/manifest.json').catch(() => null);
+  ATSCALE = await data('data/atscale.json').catch(() => null);
   const fixtures = prepareFixtures(fx);
   const other = lang === 'zh' ? 'en' : 'zh';
   app.innerHTML = `
@@ -231,6 +255,7 @@ async function main() {
   wireChallenges(app.querySelector('#challenges'), fixtures, lab);
   wireQuiz(app.querySelector('#quiz'));
   wireSlides(app.querySelector('#slides'), slidesManifest);
+  window.algoStepper = wireStepper(app.querySelector('[data-k="algo-walk"]'), T, lang);
   wireNav();
   await createPythonLab(app.querySelector('[data-python-lab]'), {lang});
   await window.rudyPlayer.ready.catch(e => console.error(e));

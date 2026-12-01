@@ -18,7 +18,7 @@ figure, so what a film shows is exactly what the lab computes.
 | Four code-drawn films, each in zh and en: 科普 (cut to the author's music), 精讲 (narrated), 进阶 (reading film with the original score), 实验演示 (narrated walkthrough of the real page); captions, chapters, transcripts | `site/media/<film>.<lang>.mp4`, `site/media/*.vtt`, `media-source/transcripts/` |
 | Interactive lab: drag / keyboard / touch, model P (equal shares) and model A (by area, with H and V maps), demand / ratio / overflow layers on fixed legends, capacity, nets added one by one, per-tile breakdown, undo/redo, export, “Try this frame” from the film | `site/js/lab.js`, `site/js/player.js` |
 | 7 graded challenges (state challenges read the real lab layout, two-stage hints, studied vs independent progress) and a 6-question concept quiz | `site/js/grade.js`, `site/js/content.js` |
-| Slides: 13 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
+| Slides: 14 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Python track: starter with TODOs, reference, checker with 26 hand-derived cases | `exercises/python/`, `site/downloads/rudy-python.zip` |
 | Oracles: the teacher's unmodified code, the verbatim DREAMPlace and OpenROAD RUDY kernels, an exact-fraction Python reference | `oracles/`, `python-ref/`, `docs/oracles.md` |
 

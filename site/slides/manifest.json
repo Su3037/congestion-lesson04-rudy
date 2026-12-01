@@ -57,11 +57,16 @@
   },
   {
    "img": "slides/zh/slide-12.jpg",
+   "title": "放大到真实规模：RUDY 预测得准吗？",
+   "notes": "把同样的估计放大到几千个线网，再用布线器真的布一遍。RUDY 分得清哪里有线、哪里空，但在最忙的区域里，它找不全真正的热点：真实的线是一条条具体的路径，而不是均匀的一层。布线器是教学版本，数字说明的是出错的方式，不是工业精度。"
+  },
+  {
+   "img": "slides/zh/slide-13.jpg",
    "title": "RUDY 不能告诉你的事",
    "notes": "RUDY 快，但它只是估计。真正的拥塞要靠全局布线来确认。"
   },
   {
-   "img": "slides/zh/slide-13.jpg",
+   "img": "slides/zh/slide-14.jpg",
    "title": "练习",
    "notes": "最后到实验台和 Python 练习里，自己动手算一遍。"
   }
@@ -124,11 +129,16 @@
   },
   {
    "img": "slides/en/slide-12.jpg",
+   "title": "At scale: does RUDY predict the router?",
+   "notes": "Scale the same estimate up to thousands of nets and actually route them. RUDY tells busy from empty, but among the busiest tiles it misses real hotspots: real wires are particular paths, not a uniform layer. The router is a teaching version, so the numbers show how RUDY fails, not its industrial accuracy."
+  },
+  {
+   "img": "slides/en/slide-13.jpg",
    "title": "What RUDY cannot tell you",
    "notes": "RUDY is fast, but it is an estimate. Real congestion is confirmed by global routing."
   },
   {
-   "img": "slides/en/slide-13.jpg",
+   "img": "slides/en/slide-14.jpg",
    "title": "Practice",
    "notes": "Finally, work it yourself in the lab and in the Python practice."
   }

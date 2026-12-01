@@ -15,6 +15,12 @@ html, body { margin: 0; background: #555; font-family: var(--sans); }
 .slide li { margin-bottom: 20px; padding-left: 30px; position: relative; }
 .slide li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: #ddbd78; }
 .slide .s-fig { width: 680px; flex: none; } .slide .s-fig svg { width: 680px; height: auto; display: block; border-radius: 6px; }
+.slide .s-scale { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; }
+.slide .s-scale figure { margin: 0; } .slide .s-scale svg { width: 100%; height: auto; display: block; border-radius: 4px; }
+.slide .s-scale figcaption { font-size: 18px; color: #a9bab3; margin-top: 4px; }
+.slide ul.s-key { flex: none; font-size: 22px; align-self: end; margin-bottom: 40px; color: #c9d3cf; }
+.slide ul.s-key li { padding-left: 0; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.slide ul.s-key li::before { display: none; } .slide ul.s-key span { width: 22px; height: 22px; border-radius: 3px; flex: none; }
 .slide .s-code { flex: none; width: 820px; margin: 0; font: 21px/1.65 var(--mono); background: #081a22; border: 1px solid #1d3640; border-left: 2px solid #ddbd78; border-radius: 6px; padding: 18px 20px; white-space: pre-wrap; color: #d8e8d8; }
 .slide footer { position: absolute; left: 76px; right: 76px; bottom: 22px; display: flex; justify-content: space-between; color: #8fa3a3; font-size: 21px; border-top: 1px solid #1d3640; padding-top: 12px; }
 .slide .pn { font-weight: 700; color: #c9d3cf; }

@@ -345,6 +345,32 @@
    }
   },
   {
+   "id": "atscale",
+   "fig": "atscale",
+   "zh": {
+    "title": "放大到真实规模：RUDY 预测得准吗？",
+    "bullets": [
+     "8 个合成布局，32 × 24 格，约 2400 个线网，用教学布线器真的布一遍",
+     "整张图的排名很准：ρ ≈ 0.94（只数引脚 0.78）",
+     "最挤的 10% 格子，RUDY 只找到约 80%",
+     "漏掉的热点主要来自“均匀铺满盒子”的假设，不是绕线",
+     "总量少约 15%；RISA 补回一部分，但不改变排名"
+    ],
+    "notes": "把同样的估计放大到几千个线网，再用布线器真的布一遍。RUDY 分得清哪里有线、哪里空，但在最忙的区域里，它找不全真正的热点：真实的线是一条条具体的路径，而不是均匀的一层。布线器是教学版本，数字说明的是出错的方式，不是工业精度。"
+   },
+   "en": {
+    "title": "At scale: does RUDY predict the router?",
+    "bullets": [
+     "8 synthetic placements, 32 × 24 tiles, ~2400 nets, routed by a teaching router",
+     "Ranking over the whole die is good: ρ ≈ 0.94 (pin count: 0.78)",
+     "Of the worst 10 % of tiles, RUDY finds only about 80 %",
+     "Missed hotspots come mainly from the uniform-spread assumption, not detours",
+     "Total is about 15 % low; RISA recovers part of it but not the ranking"
+    ],
+    "notes": "Scale the same estimate up to thousands of nets and actually route them. RUDY tells busy from empty, but among the busiest tiles it misses real hotspots: real wires are particular paths, not a uniform layer. The router is a teaching version, so the numbers show how RUDY fails, not its industrial accuracy."
+   }
+  },
+  {
    "id": "limits",
    "fig": null,
    "zh": {

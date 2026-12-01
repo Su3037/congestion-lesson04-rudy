@@ -1,7 +1,8 @@
 import {createPythonLab} from '../python-lab/python-lab.js';
 // Page bootstrap: language, sections, figures, worked table, lab, film player, challenges, quiz, slides.
 import {prepareFixtures, makeState, analyse, fmt, frac} from './domain.js';
-import {Board, netColor, ramp, escapeText as E} from './board.js';
+import {Board, netColor, escapeText as E} from './board.js';
+import {heatSvg, agreement, AGREE} from './atscale.js';
 import {TEXT, REPO, TEACHER} from './content.js';
 import {createLab} from './lab.js';
 import {createPlayer} from './player.js';
@@ -71,31 +72,17 @@ function compareTable(fixtures) {
 
 // 03.7 at scale: RUDY against a router (data from research/at-scale/rudy_vs_router.py, site/data/atscale.json)
 let ATSCALE = null;
-function heatSvg(m, mode, label, hot) {
-  const nx = m.length, ny = m[0].length, c = 10, mx = Math.max(...m.flat());
-  const cells = [];
-  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-    const fill = mode === 'agree' ? ({both: '#0f6b5c', est: '#c9a24a', ref: '#a33b3b'}[m[i][j]] ?? '#e8e2d6') : ramp(m[i][j] / mx);
-    cells.push(`<rect x="${i * c}" y="${(ny - 1 - j) * c}" width="${c}" height="${c}" fill="${fill}"/>`);
-  }
-  return `<figure class="scale-map"><svg viewBox="0 0 ${nx * c} ${ny * c}" role="img" aria-label="${E(label)}">${cells.join('')}</svg><figcaption>${label}</figcaption></figure>`;
-}
-function topSet(m, frac = 0.1) {
-  const flat = m.flat().map((v, k) => [v, k]).sort((a, b) => b[0] - a[0]);
-  return new Set(flat.slice(0, Math.round(frac * flat.length)).map(x => x[1]));
-}
 function atScale() {
   const A = T.atscale;
   if (!ATSCALE) return `<p>${A.intro}</p><p class="muted">${A.missing}</p>`;
-  const ex = ATSCALE.example, S = ATSCALE.summary, ny = ex.ny;
-  const tE = topSet(ex.P), tR = topSet(ex.routed);
-  const agree = ex.P.map((col, i) => col.map((_, j) => { const k = i * ny + j, a = tE.has(k), b = tR.has(k); return a && b ? 'both' : a ? 'est' : b ? 'ref' : ''; }));
+  const ex = ATSCALE.example, S = ATSCALE.summary;
+  const agree = agreement(ex.P, ex.routed);
   const f = (o, d = 2) => `${o.mean.toFixed(d)} <span class="muted">(${o.min.toFixed(d)}–${o.max.toFixed(d)})</span>`;
   const rows = ['P', 'A', 'A+RISA', 'pinDensity'].map(n => `<tr><td>${E(A.names[n])}</td><td>${f(S.spearman[n])}</td><td>${f(S.spearmanBusy[n])}</td><td><b>${f(S.hotspot10[n])}</b></td></tr>`).join('');
   const run = ATSCALE.runs[0];
   return `<p>${A.intro}</p><p>${A.setup(run)}</p>
   <div class="scale-maps">${heatSvg(ex.P, 'heat', A.mapP)}${heatSvg(ex.routed, 'heat', A.mapR)}${heatSvg(agree, 'agree', A.mapAgree)}</div>
-  <p class="scale-key"><span style="--k:#0f6b5c"></span>${A.keyBoth}<span style="--k:#c9a24a"></span>${A.keyEst}<span style="--k:#a33b3b"></span>${A.keyRef}</p>
+  <p class="scale-key"><span style="--k:${AGREE.both}"></span>${A.keyBoth}<span style="--k:${AGREE.est}"></span>${A.keyEst}<span style="--k:${AGREE.ref}"></span>${A.keyRef}</p>
   <p>${A.tableIntro(ATSCALE.seeds.length)}</p>
   <div class="table-wrap"><table class="contrib"><thead><tr><th>${A.th[0]}</th><th>${A.th[1]}</th><th>${A.th[2]}</th><th>${A.th[3]}</th></tr></thead><tbody>${rows}</tbody></table></div>
   <ul>${A.findings(S, ATSCALE.runs).map(x => `<li>${x}</li>`).join('')}</ul>

@@ -10,7 +10,7 @@ Hi Prof. Li, here is my submission for **Congestion - Lesson 04 (RUDY congestion
 - **Source:** https://github.com/Su3037/congestion-lesson04-rudy
 - **Films (each in Chinese and English, code-drawn, 1080p):** 科普 (3:10, cut to music), 精讲 (narrated), 进阶 (reading film), 实验演示 (narrated walkthrough of the real lab). Any paused frame can be sent into the lab with its exact pins, capacity and model.
 - **Lab:** drag / keyboard / touch, model P (your classroom rule) and model A (area-weighted, with H and V maps), demand / ratio / overflow layers, capacity, nets added one by one, per-tile breakdown, undo.
-- **Practice:** 7 challenges graded on the actual lab layout, a 6-question concept check, 13 slides (PDF and PPTX, with notes), and a Python pack (5 functions, 26 checks).
+- **Practice:** 7 challenges graded on the actual lab layout, a 6-question concept check, 14 slides (PDF and PPTX, with notes), and a Python pack (5 functions, 26 checks).
 
 What I checked:
 

@@ -15,7 +15,7 @@ _Last updated: 2026-11-23._
 
 Rebuilt in the course house style (decision D14): single page with ten numbered sections in zh and en; four films ×
 two languages with music (科普) and voiceover (精讲, 实验演示); lab with models P and A, layers, capacity, step-through
-and "Try this frame"; 7 challenges graded on the real lab state; 6-item quiz; 13 slides (PDF + PPTX, zh/en); Python
+and "Try this frame"; 7 challenges graded on the real lab state; 6-item quiz; 14 slides (PDF + PPTX, zh/en); Python
 pack (5 tasks, 26 cases). All earlier oracles (teacher code, DREAMPlace and OpenROAD kernels, exact Python,
 edge-case table) and the earlier core tests run against the new code. Results: `docs/verification.md`.
 

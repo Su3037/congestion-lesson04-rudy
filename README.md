@@ -5,10 +5,10 @@
 A self-contained teaching module for **RUDY (Rectangular Uniform wire DensitY)**, the routing-congestion estimate
 used during placement: the course's Congestion Lesson 04 (module `module02-01-rudy-estimate` of
 [yongfu-li/eda-learning](https://github.com/yongfu-li/eda-learning), issue #42), in the author's course house style.
-One JavaScript domain model and one SVG board draw the website lab, every frame of all four films and every slide
+One JavaScript domain model and one SVG board draw the website lab, every frame of all five films and every slide
 figure, so what a film shows is exactly what the lab computes.
 
-一个关于 **RUDY 拥塞估计** 的完整教学模块，沿用作者课程的统一风格：同一套 JS 领域模型和同一个 SVG 棋盘同时绘制网页实验、四部影片的每一帧和课件的每一张图。
+一个关于 **RUDY 拥塞估计** 的完整教学模块，沿用作者课程的统一风格：同一套 JS 领域模型和同一个 SVG 棋盘同时绘制网页实验、五部影片的每一帧和课件的每一张图。
 
 ## What is in it · 内容
 
@@ -18,7 +18,7 @@ figure, so what a film shows is exactly what the lab computes.
 | Four code-drawn films, each in zh and en: 科普 (cut to the author's music), 精讲 (narrated), 进阶 (reading film with the original score), 实验演示 (narrated walkthrough of the real page); captions, chapters, transcripts | `site/media/<film>.<lang>.mp4`, `site/media/*.vtt`, `media-source/transcripts/` |
 | Interactive lab: drag / keyboard / touch, model P (equal shares) and model A (by area, with H and V maps), demand / ratio / overflow layers on fixed legends, capacity, nets added one by one, per-tile breakdown, undo/redo, export, “Try this frame” from the film | `site/js/lab.js`, `site/js/player.js` |
 | 7 graded challenges (state challenges read the real lab layout, two-stage hints, studied vs independent progress) and a 6-question concept quiz | `site/js/grade.js`, `site/js/content.js` |
-| Slides: 14 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
+| Slides: 15 pages, PDF + editable PPTX with notes, zh and en | `site/slides/` |
 | Python track: starter with TODOs, reference, checker with 26 hand-derived cases | `exercises/python/`, `site/downloads/rudy-python.zip` |
 | Oracles: the teacher's unmodified code, the verbatim DREAMPlace and OpenROAD RUDY kernels, an exact-fraction Python reference | `oracles/`, `python-ref/`, `docs/oracles.md` |
 

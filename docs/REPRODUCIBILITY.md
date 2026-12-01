@@ -46,7 +46,7 @@ GitHub Pages publishes `site/` unchanged (`.github/workflows/pages.yml`).
 ## 2. Data, film clocks, captions, grading
 
 ```sh
-node scripts/build.mjs --no-slides     # fixtures -> site/data, four films' clocks + VTT + chapters + transcripts, Python zip
+node scripts/build.mjs --no-slides     # fixtures -> site/data, five films' clocks + VTT + chapters + transcripts, Python zip
 npm test                               # node --test tests/*.test.mjs tests/legacy/*.test.mjs  +  pytest tests/
 ```
 

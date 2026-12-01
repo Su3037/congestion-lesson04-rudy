@@ -2,7 +2,7 @@
   "name": "congestion-lesson04-rudy",
   "version": "1.0.0",
   "private": true,
-  "description": "RUDY congestion teaching module: shared domain/board/timeline, four deterministic code-drawn films (zh + en) with music and voiceover, interactive lab.",
+  "description": "RUDY congestion teaching module: shared domain/board/timeline, five deterministic code-drawn films (zh + en) with music and voiceover, interactive lab.",
   "license": "MIT",
   "type": "module",
   "engines": {

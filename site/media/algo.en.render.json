@@ -1,0 +1,126 @@
+{
+ "output": "site/media/algo.en.mp4",
+ "lang": "en",
+ "start": 0,
+ "end": 243.411,
+ "fps": 30,
+ "frames": 7302,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 243.411,
+ "film": "algo",
+ "clockId": "algo.en",
+ "clockKind": "reading",
+ "clockDuration": 243.411,
+ "clockSha256": "0550f681d7af10b1ee3e371ea6d4fb0a3042da6ea3dfb208fd3348c1535a5c8f",
+ "audio": {
+  "film": "algo",
+  "lang": "en",
+  "duration": 243.411,
+  "audio": "score",
+  "wavSha256": "9a8d0a65736505510425f51396571314fee237bf2154689f074e0774c3b170e1"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "g00",
+   "firstFrame": 0,
+   "lastFrame": 463
+  },
+  {
+   "id": "g01",
+   "firstFrame": 464,
+   "lastFrame": 911
+  },
+  {
+   "id": "g02",
+   "firstFrame": 912,
+   "lastFrame": 1574
+  },
+  {
+   "id": "g03",
+   "firstFrame": 1575,
+   "lastFrame": 2069
+  },
+  {
+   "id": "g04",
+   "firstFrame": 2070,
+   "lastFrame": 2919
+  },
+  {
+   "id": "g05",
+   "firstFrame": 2920,
+   "lastFrame": 3562
+  },
+  {
+   "id": "g06",
+   "firstFrame": 3563,
+   "lastFrame": 4286
+  },
+  {
+   "id": "g07",
+   "firstFrame": 4287,
+   "lastFrame": 4634
+  },
+  {
+   "id": "g08",
+   "firstFrame": 4635,
+   "lastFrame": 5361
+  },
+  {
+   "id": "g09",
+   "firstFrame": 5362,
+   "lastFrame": 5636
+  },
+  {
+   "id": "g10",
+   "firstFrame": 5637,
+   "lastFrame": 6746
+  },
+  {
+   "id": "g99",
+   "firstFrame": 6747,
+   "lastFrame": 7301
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "8fe9c86d4c601eb7ddb7eba01a3d9943e2120ccd2aa5b7de87d32ffa6f2c61ed",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/algo.clock.en.json": "0550f681d7af10b1ee3e371ea6d4fb0a3042da6ea3dfb208fd3348c1535a5c8f",
+  "site/data/films/algo.json": "deb4e6ad1d91bf2cf290bf3c73255ddd22f8992dc731c35c93e67c83ee55bb42",
+  "site/data/fixtures.json": "445f63dac69aa3f16610573679244baf17cdd2f1bc7b5f8753160dc1b09a6ef6",
+  "site/fonts/JetBrainsMono-Bold.woff2": "a69111a14845755e536e98af1df703106f63232c9dc2e1b08f6b78e8bfb18a7a",
+  "site/fonts/JetBrainsMono-Regular.woff2": "256a51f8cdee7fdc89b70ec43aa4deb784a6eb77c1b6e2c09fe4a3136002ec51",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "320399c3d1414e5f75830614f69f240eda85db1bc5b3b187750740bed62770a9",
+  "site/fonts/NotoSans-Regular.woff2": "6a1d3ac3c173f188adb537b179c341d0df0192332dfe8ce29affb12824dfda14",
+  "site/fonts/NotoSans-SemiBold.woff2": "fe3d69c3e7bb773584ca6f1cb0cc992dea15c673e579914ed1eb6b54aa74bbbd",
+  "site/fonts/NotoSansSC-Bold.woff2": "c56d4158ab06e72a0269228ad02df8c6e7da71566d40e93516668f86c13fac35",
+  "site/fonts/NotoSansSC-Regular.woff2": "cc22fe8c25ab857878e3d2afd2a534c207bfca943295b655921171a9d8076f43",
+  "site/fonts/NotoSerifSC-Regular.woff2": "339cc69ec2b28059a7fc55c91bdad7eccceb7e8edb87a2238a07c35b336a7696",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "9dd232eaf42de0c9180e3d3f9981ea3d4f02075aedca383f48e0a6b861d3ba8b",
+  "site/js/board.js": "32f129c9cdde48a3af4837a0e64ae254df1eec8689c000da29e2d60e04f0e585",
+  "site/js/domain.js": "9e736ad7e79325cf3572a0f3272ddc307964c313ad9973669a3f1522e97b9b3d",
+  "site/js/router-walk.js": "4f232f9d698a9359c7488d4e981d8364d55fb44bfe72476d6d806010819108a6",
+  "site/js/router.js": "1207aa92d9ada3ecfaa1ee1c9d6a50e9077d53b59862e747eb0d5ebde0e25774",
+  "site/js/scene.js": "c4fc7078c290b3056ff9c8c93f8719e83a9ccefdfe1f9465e6523eba36659cd3",
+  "site/js/timeline.js": "f0b61ac14f4258e7378538078921940b8fa71478e544578d3d3ab15c190452bb",
+  "site/render.html": "c1b0804625c997af7039b53805566b37737ca6a113504796b2b4f6b84e32d089"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.36",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "67cfc4a63e44f26a3845d40dc4c6ccdd76597a279d26b67557ac58cefd07dcee",
+ "bytes": 22654505,
+ "wallSeconds": 321,
+ "pageErrors": []
+}

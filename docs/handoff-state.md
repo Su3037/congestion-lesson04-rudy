@@ -28,6 +28,9 @@ edge-case table) and the earlier core tests run against the new code. Results: `
    dump the DEF; compute RUDY per GCell with model A on the GCell grid OpenROAD uses; run `global_route
    -congestion_report_file`, read per-GCell usage; report Spearman ρ and top-10 % hotspot overlap. Alternatively
    CircuitNet 2.0 (RUDY features vs congestion labels).
+   *Partly done (2026-12-01):* lesson part 03.7 now compares the estimators with a small teaching router on
+   synthetic placements (`research/at-scale/rudy_vs_router.py`, results in `research/at-scale/results.md` and
+   `site/data/atscale.json`). The OpenROAD / CircuitNet comparison on real designs is still open.
 3. **Paper check.** Read Spindler & Johannes (DATE 2007) and confirm the degenerate-box handling and wire-width term
    against `docs/model-spec.md`.
 4. **Learner study.** `docs/learner-study.md`.
